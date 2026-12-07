@@ -93,7 +93,7 @@ footer{text-align:center;color:#6f8073;font-size:11px;padding:24px 0 0}
 <div class="note warn"><b>Current phase:</b> Keep the listed sets for the next 2 weeks. The plan is more challenging through exercise quality, controlled tempo and progression—not by taking every set to failure. Do not add optional sets yet.</div>
 <div class="panel"><h3>Effort, tempo and rest</h3><ul><li><b>Compound lifts:</b> finish most sets with 2 reps in reserve (RIR); rest 2–3 minutes.</li><li><b>Isolation lifts:</b> finish with 1–2 RIR; rest 60–90 seconds.</li><li><b>Tempo:</b> lower the weight under control for 2–3 seconds when specified. Do not make reps so slow that technique breaks down.</li><li><b>Paused reps:</b> pause briefly at the hardest safe position; no bouncing.</li><li>Warm up 5 minutes and do 1–3 progressively heavier warm-up sets before the first heavy lift.</li><li>No forced reps, drop sets or failure on compounds.</li></ul></div>
 <div class="panel"><h3>Double progression</h3><ul><li>Stay within the listed rep range.</li><li>When every set reaches the top of the range with clean form and the target RIR for two sessions, increase the load by the smallest available increment.</li><li>Typical jumps: about 1–2.5 kg upper body and 2.5–5 kg lower body, depending on the exercise and equipment.</li><li>Record weights and reps. Repeating a weight with better control is progress.</li></ul></div>
-<div class="panel"><h3>Recovery basics</h3><ul><li><b>Sleep 7–9 hours.</b></li><li>Eat enough and hit protein targets, including Tuesday.</li><li>Hydrate throughout the day.</li><li>Tuesday is full rest; easy walking is fine.</li><li><b>One leg day only for now.</b> Your runs also load the legs. Once Monday sessions and runs both feel recovered for several weeks, a second lighter leg session can return.</li></ul></div>
+<div class="panel"><h3>Recovery basics</h3><ul><li><b>Sleep 7–9 hours.</b></li><li>Eat enough and hit protein targets, including Tuesday.</li><li>Hydrate throughout the day.</li><li>Tuesday is full rest; easy walking is fine.</li><li><b>Monday legs:</b> squat, RDL, split squat, leg curl, leg extension and calves cover quads, hamstrings, glutes and calves in one session. Add a set to one exercise only after several weeks of recovering well and adding reps.</li><li><b>One leg day only for now.</b> Your runs also load the legs. Once Monday sessions and runs both feel recovered for several weeks, a second lighter leg session can return.</li></ul></div>
 <div class="note warn"><b>Reduce training if:</b> strength falls across several sessions, soreness persists beyond 48–72 hours, sleep or motivation deteriorates, resting heart rate is unusually elevated, or joint/tendon pain develops. Sharp or persistent pain is not normal soreness.</div>
 <div class="note good"><b>Deload:</b> After roughly 4–6 hard weeks—or sooner if recovery worsens—take one easier week: about half the working sets, 3–4 RIR, fewer or easier runs, and skip optional accessories.</div>
 </section>
@@ -105,16 +105,18 @@ footer{text-align:center;color:#6f8073;font-size:11px;padding:24px 0 0}
 (function(){"use strict";
 const DAYS=[
 {d:"Monday",tag:"Legs + Shoulders",s:[
-{t:"AM",n:"Legs strength",e:[
-["Back squat","3 × 5–8","Quads, glutes","2–3 min","Hack squat","Brace before each rep; controlled descent"],
-["Romanian deadlift","3 × 6–10","Hamstrings, glutes","2–3 min","Dumbbell Romanian deadlift","Push hips back; stop when hamstrings limit range"],
-["Leg press","2 × 10–12","Quads, glutes","90–120 sec","Hack squat","Use a pain-free depth; do not lock knees"],
-["Standing calf raise","3 × 10–15","Calves","60–90 sec","Leg press calf raise","Pause 1 sec at the top and stretch at bottom"]]},
-{t:"PM",n:"Shoulders + abs",e:[
+{t:"AM",n:"Complete leg day",m:"~60 min · your one lower-body day · warm up well · first 2 weeks stop 2–3 reps short to manage soreness",e:[
+["Back squat","3 × 5–8","Quads, glutes","2–3 min","Hack squat","Do 2–3 warm-up sets first; brace before each rep; 2-sec controlled descent"],
+["Romanian deadlift","3 × 6–10","Hamstrings, glutes","2–3 min","Dumbbell Romanian deadlift","Push hips back with a soft knee; stop when hamstrings limit range; flat back"],
+["Bulgarian split squat","2 × 8–10 each leg","Quads, glutes","90 sec each side","Reverse lunge","Hold dumbbells; front foot far enough that heel stays down; use support for balance"],
+["Seated leg curl","3 × 10–12","Hamstrings","60–90 sec","Lying leg curl","Pause 1 sec squeezed; lower slowly for 2–3 sec"],
+["Leg extension","2 × 12–15","Quads","60–90 sec","Spanish squat","Pause at the top without snapping knees; control the lowering"],
+["Standing calf raise","3 × 10–15","Calves (gastrocnemius)","60–90 sec","Leg press calf raise","Pause 1 sec at the top and 1 sec in the deep stretch; no bouncing"]]},
+{t:"PM",n:"Shoulders + calves",e:[
 ["Seated dumbbell shoulder press","2 × 6–10","Shoulders","2 min","Machine shoulder press","Keep ribs down; no excessive back arch"],
 ["Cable lateral raise","3 × 12–20","Side delts","60–90 sec","Dumbbell lateral raise","Lead with elbows; stop around shoulder height"],
 ["Reverse pec deck","3 × 12–15","Rear delts","60–90 sec","Cable rear-delt fly","Pause briefly; avoid shrugging"],
-["Hanging knee raise","3 × 10–15","Abs, hip flexors","60 sec","Captain's chair knee raise","Curl pelvis upward; avoid swinging"],
+["Seated calf raise","2 × 12–15","Calves (soleus)","60 sec","Bent-knee dumbbell calf raise","Second calf hit since there's only one leg day; full stretch, 1-sec squeeze"],
 ["Cable Y-raise","1 × 12–15","Lower traps, shoulder control","60 sec","Incline bench Y-raise","New light accessory; keep it controlled, not heavy"]]}]},
 {d:"Tuesday",tag:"Full rest",rest:true,s:[]},
 {d:"Wednesday",tag:"Chest + Triceps",s:[
@@ -178,7 +180,7 @@ const DAYS=[
 ["Face pull","2 × 12–15","Rear delts, upper back","60 sec","Band face pull","Pull toward eye level; rotate comfortably"],
 ["Easy bike","8–10 minutes","Easy cardio","—","Elliptical","Keep it genuinely easy. Skip if you ran today"]]}]}
 ];
-const KEY="hybrid_progress_v3";let state={},sel=0;
+const KEY="hybrid_progress_v4";let state={},sel=0;
 function load(){try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){state={}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function gimg(q){return "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q)}
